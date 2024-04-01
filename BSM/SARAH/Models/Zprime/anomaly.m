@@ -1,3 +1,7 @@
+(*
+ Evaluate here:
+ https://www.wolframcloud.com/obj/00039b0b-11fe-42a4-8157-5a4cd409a8eb
+*)
 X = {u, u, u, d, d, d, q, q, q, q, q, q, l, l, e, Sigma};
 c = {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0};
 L = {0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0};
