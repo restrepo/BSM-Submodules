@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-tv=1.2.9
+tv=2.0.3
 cd tarballs
-wget http://www.hepforge.org/archive/sarah/toolbox-1.2.9.tar.gz
+wget http://www.hepforge.org/archive/sarah/toolbox-2.0.3.tar.gz
 tar -zxvf toolbox-$tv.tar.gz
 rsync -avxz toolbox-$tv/ ../../
 cd toolbox-$tv
@@ -14,6 +14,5 @@ done
 patch README < README.patch
 #Make user independent
 patch Makefile < Makefile.patch
-patch butler < butler.patch
 echo "Check if new files were added with: git status"
 	 
