@@ -1,5 +1,5 @@
 # Beyond the Standard Model Submodules
-Run SARAH models precompiled by the butler script of SARAH Toolbox.
+Run SARAH models precompiled for various phenomenological tools.
 
 TUTORIAL: SARAH talk at IPP-UFRN-Natal (Sept. 2019): http://bit.ly/SARAHIIP
 
@@ -12,14 +12,8 @@ To clone an specific model, check the associtated branch in the format: `CATEGOR
 ```
 git clone --recursive -b CATEGORY+MODEL git@github.com:restrepo/BSM-Submodules.git
 cd BSM-Submodules
-./install.sh #Fast butler
+./install.sh
 ```
-
-Or try directly here:
-
-<!-- [![Binder](https://mybinder.org/badge.svg)](https://mybinder.org/v2/gh/restrepo/BSM-Submodules/SM?filepath=index.ipynb) -->
-[![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/restrepo/BSM-Submodules/master)
-
 
 Design
 -----------------------------------------------------------------------------
@@ -55,8 +49,6 @@ with examples to run and scan the parameter space.
 The module `hep` (in `BSM/hep.py`) used there, have the objects to _automatically_ run the model in a similar way to the SSP SARAH-toolbox package.
 
 See [README_CREATES_NEW_MODEL.md](./README_CREATES_NEW_MODEL.md) to help with build new models. __Send the new models as a pull request__.
-
-See [README_deploy_mybinder.md](./README_deploy_mybinder.md): To deploy a mybinder virtual machine:
 
 
 Updating submodules
@@ -184,10 +176,6 @@ All file locations are relative to the package root.
 This is the compiled configuration script which is invoked by the user (see
 below).
 
-- butler.in
-The input file which is translated into the butler script (see below) by
-configure.
-
 - Makefile.in
 Translated into Makefile by configure.
 
@@ -249,7 +237,7 @@ implies that the compiler settings don't automatically propagate to CalcHep and
 Micromegas which have rather convoluted build systems.  Thus, any changes to the
 setup of those two packages have to be made by hand before running make.
 
-On finalization, configure creates a Makefile and the butler script in the
+On finalization, configure creates a Makefile in the
 toolbox directory. Invoking make triggers the compilation and installation of
 the various packages by calling the respective build systems. Upon completion,
 the compiled packages can be found in there respective directories, with an
@@ -257,14 +245,10 @@ additional unversioned symlink pointing to the versioned directory (e.g. SPHENO 
 SPHENO-3.1.5). The only exception is WHIZARD which is installed directly into a
 directory called whizard.
 
-For simple use cases, the butler script can be used to completely automate the
+Models can be implemented using the install.sh script, which automates the
 implementation of a new model into the various packages, provided that the model
-is added to SARAH. The script is invoked using "butler modelname" and will first
-create the necessary model files using SARAH and then proceed to compile and add
-the model to the various packages. A list of the supported command line options
-can be obtained via "--help" or "-h" which includes options to disable
-individual packages (however, no packages disabled during configure can be
-enabled this way).
+is added to SARAH. The script handles copying model files and compiling the
+necessary packages.
 
 3) Troubleshooting
 -------------------------------------------------------------------------------
@@ -278,7 +262,7 @@ enabled this way).
   over the build process of the individual packages, so it might be necessary to
   build the packages manually (in the directories where configure has untarred
   them) in order to solve uncommon build problems. After manual compilation, the
-  toolbox make should go through, and butler will work as intended.
+  toolbox make should go through.
 
 - Download and / or checksum failures.
   Make sure that your Internet connection is working properly and the download

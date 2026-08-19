@@ -14,7 +14,6 @@ with: Model\`Name = "CATEGORYMODEL" inside `CATEGORY-MODEL.m`
 ## Further details.
 
 * The jupyter notebook files `index_bash.ipynb` (`tests/CATEGORY-MODEL.ipynb`) must be updated (created).
-* Update README.md mybinder button
 * There is a script `micromegas_prtcl_fix.sh` to fix the `prtcl1.mdl` file if necessary (see http://goo.gl/n6Oypj)
 * Commit the changes and make the pull request for the CATEGORY+MODEL branch
 
