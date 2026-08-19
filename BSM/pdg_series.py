@@ -1,5 +1,5 @@
 def revert_dict(dictionary):
-        return dict((v,k) for k,v in dictionary.iteritems())
+        return dict((v,k) for k,v in dictionary.items())
 class pdg(object):
     '''
     self.pdg_id[pid]    -> returns name

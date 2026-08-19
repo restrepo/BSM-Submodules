@@ -1,4 +1,4 @@
-# Butler replacement
+# Installation method
 We depart from the SARAH standard and
 will installed SARAH Toolbox directly in the primary
 directory.
@@ -16,17 +16,13 @@ directory.
  $ git branch CATEGORY+MODEL
  $ git checkout CATEGORY+MODEL
  ```
-4) To run SARAH, generate the output of the several tools, and copy the output into the right tool directory, run either 
-```
-./butler CATEGORY/MODEL
-```
-or just (the model is infered from the branch name):
+4) To run SARAH, generate the output of the several tools, and copy the output into the right tool directory, run:
 ```bash
- $ ./install.sh --butler
+ $ ./install.sh
 ```
 5) We decide to use the official tools releases without modifications or additions. In this way, we store the created and generated files in the `BSM` directory for fast reinstallation.  
    * For the created SARAH model files,  it is necessary to copy the model folder in  `BSM/SARAH/Models`.
-   * After a succesfull  butler run, the generated files for each tool can be copied automatically into the `BSM` folder by going into the BSM and run
+   * After a succesfull install.sh run, the generated files for each tool can be copied automatically into the `BSM` folder by going into the BSM and run
 ```bash
  $ ./output.sh
 ```
@@ -37,7 +33,7 @@ In a clean cloned copy of the repository branch `CATEGORY+MODEL`,  Mathematica i
 ```bash
   $ ./install.sh
 ```
-This can be used as a faster replacment of butler. To make the full test, it is recommended to work in a  clean cloned repository, or after clean the first `butler` generated code and executables with the coomand
+To make the full test, it is recommended to work in a  clean cloned repository, or after clean the first generated code and executables with the command
 ```bash
   $ ./install.sh --clean
 ```
@@ -70,7 +66,7 @@ Make the commit by incluging the the new version in the commit message:
 * To avoid clutter the repo with binary files, please execute from the main Toolbox dir
 
 ```bash
-  ./butler CATEGORY/MODEL
+  ./install.sh
   cd micromegas/CATEGORYMODEL
   make clean
   cd ../../

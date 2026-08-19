@@ -36,7 +36,7 @@ for tool in "${!ModelDir[@]}";do
 	mkdir -p $BSMDIR
 	cp -r $SARAHDIR/${ModelDir[$tool]}/* $BSMDIR
     else
-	printf "ERROR run:\ncd ..\n./install --butler first\n"
+	printf "ERROR run:\ncd ..\n./install.sh first\n"
 	exit
     fi
     oldpwd="$PWD"
@@ -55,6 +55,6 @@ done
 if [ -d $SARAHDIR/../RGEs ];then # easy update
     cp -r $SARAHDIR/../RGEs SARAH/Output/$MODELDIR$sep_sarah$MODEL
 else
-    printf "ERROR run:\ncd ..\n./install --butler first\n"
+    printf "ERROR run:\ncd ..\n./install.sh first\n"
     exit
 fi

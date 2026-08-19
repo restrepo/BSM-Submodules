@@ -1,0 +1,7 @@
+SARAHModelName=SSDM
+SPhenoDir=/home/binh/BSM-Submodules/SARAH/Output/SSDM/EWSB/SPheno/
+NumberChargedHiggs=0
+NumberNeutralHiggs=1
+CHepDir=/home/binh/BSM-Submodules/SARAH/Output/SSDM/EWSB/CHep/
+FeynArtsDir=/home/binh/BSM-Submodules/SARAH/Output/SSDM/EWSB/FeynArts/
+UFOdir=/home/binh/BSM-Submodules/SARAH/Output/SSDM/EWSB/UFO/

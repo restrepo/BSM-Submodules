@@ -407,9 +407,7 @@ dnl #################################################################
 CS_SECTION([Finalizing...])
 
 AC_CONFIG_FILES([Makefile])
-AC_CONFIG_FILES([butler])
 AC_OUTPUT
-chmod +x ./butler
 
 cat << EOI
 

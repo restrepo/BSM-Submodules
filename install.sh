@@ -2,11 +2,8 @@
 #http://www.artificialworlds.net/blog/2012/10/17/bash-associative-array-examples/
 git submodule update --init --recursive
 if [ "$1" == "--help" ] || [ "$1" == "-h" ];then
-    echo USAGE $0 [--butler] [--clean]
+    echo USAGE $0 [--clean]
     echo "Install from BSM dirs or..."
-    echo "if option --butler:"
-    echo "run ./butler on branch model"
-    echo "Default model is SM"
     echo "if option --clean:"
     echo "remove Model files directories"
     exit
@@ -48,19 +45,6 @@ echo $MODELDIR$sep$MODEL
 if [ ! -d SARAH/Models/$MODELDIR$sep$MODEL ] && [ -d  BSM/SARAH/Models/$MODELDIR$sep$MODEL ]; then
         mkdir -p SARAH/Models/$MODELDIR$sep$MODEL
 	cp -r BSM/SARAH/Models/$MODELDIR$sep$MODEL/*  SARAH/Models/$MODELDIR$sep$MODEL
-fi
-if [ "$1" == '--butler' ];then
-    ./butler $MODELDIR$sep$MODEL
-
-    printf "===============================================================================\n"
-    printf "\nWaiting for 180s (Use ./CalcRGEs.sh directly)\nSkip RGEs compilation? (y/n)"
-    read -6 180 yn
-    if [ "$yn" != y ];then
-	./CalRGEs.sh
-    fi
-
-    
-    exit
 fi
 FULLMODELNAME=$(echo $MODELDIR$MODEL| sed 's/-//g')
 
